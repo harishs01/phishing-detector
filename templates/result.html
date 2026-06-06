@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Analysis Result</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="container">
+
+    <h1>📊 Scan Result</h1>
+
+    {% if prediction == "Phishing" %}
+
+        <div class="danger">
+            🚨 PHISHING EMAIL DETECTED
+        </div>
+
+    {% else %}
+
+        <div class="safe">
+            ✅ SAFE EMAIL
+        </div>
+
+    {% endif %}
+
+    <div class="card">
+
+        <h2>Prediction</h2>
+
+        <p>{{ prediction }}</p>
+
+        <h2>Confidence</h2>
+
+        <p>{{ confidence }}%</p>
+
+    </div>
+
+    <a href="/">
+        <button>
+            Scan Another Email
+        </button>
+    </a>
+
+</div>
+
+</body>
+</html>
